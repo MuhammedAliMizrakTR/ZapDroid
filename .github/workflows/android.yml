@@ -59,7 +59,7 @@ jobs:
         run: |
           {
             grep -E '(^e: |^> |error:)' /tmp/zapdroid-gradle.log || true
-            grep -A 12 -E '^\\* What went wrong:' /tmp/zapdroid-gradle.log || true
+            grep -A 12 -E '^\* What went wrong:' /tmp/zapdroid-gradle.log || true
           } | head -120 | while IFS= read -r line; do
             echo "::error::${line//%/%%}"
           done
