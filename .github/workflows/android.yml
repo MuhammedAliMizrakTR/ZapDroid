@@ -57,7 +57,7 @@ jobs:
       - name: Annotate compiler errors
         if: failure()
         run: |
-          grep -E '(^e: |error:|FAILURE:|What went wrong|Exception|Could not|Failed to)' /tmp/zapdroid-gradle.log | head -120 | while IFS= read -r line; do
+          grep -E '(^e: |^> |^\\* |error:|FAILURE:|What went wrong|Exception|Could not|Failed to|Plugin|resolve)' /tmp/zapdroid-gradle.log | head -120 | while IFS= read -r line; do
             echo "::error::${line//%/%%}"
           done
       - name: Upload debug APK
