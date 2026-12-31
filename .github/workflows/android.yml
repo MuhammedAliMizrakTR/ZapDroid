@@ -54,6 +54,18 @@ jobs:
           name: zapdroid-gradle-log
           path: /tmp/zapdroid-gradle.log
           if-no-files-found: warn
+      - name: Publish compiler diagnostics on the pull request
+        if: failure() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo '### Android build diagnostics'
+            echo '```text'
+            tail -n 220 /tmp/zapdroid-gradle.log
+            echo '```'
+          } > /tmp/zapdroid-diagnostics.md
+          gh pr comment "${{ github.event.pull_request.number }}" --body-file /tmp/zapdroid-diagnostics.md
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
