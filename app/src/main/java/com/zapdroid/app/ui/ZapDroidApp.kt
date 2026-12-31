@@ -51,7 +51,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -85,16 +85,16 @@ fun ZapDroidApp(viewModel: ZapViewModel, onToggleVpn: () -> Unit) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val vpn by viewModel.vpn.collectAsStateWithLifecycle()
     val scores by viewModel.scores.collectAsStateWithLifecycle()
-    var tab by remember { mutableIntStateOf(0) }
+    var tab by remember { mutableStateOf(Tab.HOME) }
     val tabs = Tab.entries
 
     Scaffold(
         bottomBar = {
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                tabs.forEachIndexed { index, destination ->
+                tabs.forEach { destination ->
                     NavigationBarItem(
-                        selected = tab == index,
-                        onClick = { tab = index },
+                        selected = tab == destination,
+                        onClick = { tab = destination },
                         icon = {
                             Icon(
                                 imageVector = when (destination) {

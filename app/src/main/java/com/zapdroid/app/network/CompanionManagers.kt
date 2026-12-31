@@ -21,12 +21,15 @@ class CompanionManagers(private val context: Context) {
         context.packageManager.getApplicationInfo(companion.packageName, 0)
     }.isSuccess
 
-    fun isSocksReachable(companion: Companion, port: Int = companion.socksPort ?: return false): Boolean = runCatching {
-        Socket().use { socket ->
-            socket.connect(InetSocketAddress("127.0.0.1", port), 650)
-            true
-        }
-    }.getOrDefault(false)
+    fun isSocksReachable(companion: Companion, port: Int? = companion.socksPort): Boolean {
+        val targetPort = port ?: return false
+        return runCatching {
+            Socket().use { socket ->
+                socket.connect(InetSocketAddress("127.0.0.1", targetPort), 650)
+                true
+            }
+        }.getOrDefault(false)
+    }
 
     fun open(companion: Companion) {
         val launch = context.packageManager.getLaunchIntentForPackage(companion.packageName)

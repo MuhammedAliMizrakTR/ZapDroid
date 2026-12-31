@@ -4,8 +4,6 @@ import android.net.VpnService
 import android.os.ParcelFileDescriptor
 import android.system.Os
 import android.system.OsConstants
-import android.system.SockaddrInet4
-import android.system.SockaddrInet6
 import com.zapdroid.app.data.DesyncStrategy
 import com.zapdroid.app.data.HostCatalog
 import com.zapdroid.app.data.ZapSettings
@@ -100,10 +98,10 @@ class DesyncEngine(
                 try {
                     if (packet.version == 6) {
                         Os.setsockoptInt(fd, OsConstants.IPPROTO_IPV6, OsConstants.IPV6_UNICAST_HOPS, strategy.fakeTtl)
-                        Os.connect(fd, SockaddrInet6(packet.dstPort, 0, InetAddress.getByName(packet.dstAddress).address, 0))
+                        Os.connect(fd, InetAddress.getByName(packet.dstAddress), packet.dstPort)
                     } else {
                         Os.setsockoptInt(fd, OsConstants.IPPROTO_IP, OsConstants.IP_TTL, strategy.fakeTtl)
-                        Os.connect(fd, SockaddrInet4(packet.dstPort, InetAddress.getByName(packet.dstAddress).address))
+                        Os.connect(fd, InetAddress.getByName(packet.dstAddress), packet.dstPort)
                     }
                     Os.write(fd, ByteBuffer.wrap(fakePayload))
                 } finally {
