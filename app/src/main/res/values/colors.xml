@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zapdroid_window">#FFF7F5FF</color>
+    <color name="zapdroid_indigo">#4C39C7</color>
+    <color name="zapdroid_bolt">#FFD84D</color>
+</resources>

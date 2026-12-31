@@ -1,0 +1,5 @@
+-keep class com.zapdroid.app.data.** { *; }
+-keep class com.zapdroid.app.engine.** { *; }
+-keepattributes *Annotation*
+-dontwarn okhttp3.**
+-dontwarn okio.**
