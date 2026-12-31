@@ -42,18 +42,9 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
     buildFeatures {
         compose = true
         buildConfig = true
-    }
-
-    composeOptions {
-        // Kotlin 2.x ships the Compose compiler; the extension version matches Kotlin.
-        kotlinCompilerExtensionVersion = libs.versions.kotlin.get()
     }
 
     packaging {
