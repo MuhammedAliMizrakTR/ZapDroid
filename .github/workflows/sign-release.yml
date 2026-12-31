@@ -61,7 +61,22 @@ jobs:
           MUALIY_KEYPASSWORD: ${{ secrets.MUALIY_KEYPASSWORD }}
           MUALIY_KEY_ALIAS: ${{ secrets.MUALIY_KEY_ALIAS }}
         run: |
-          gradle --no-daemon --console=plain testDebugUnitTest assembleRelease
+          set +e
+          gradle --no-daemon --console=plain testDebugUnitTest assembleRelease 2>&1 | tee /tmp/zapdroid-release-gradle.log
+          status=${PIPESTATUS[0]}
+          echo "Gradle exit code: $status"
+          exit "$status"
+      - name: Annotate release build errors
+        if: failure()
+        run: |
+          if [[ -f /tmp/zapdroid-release-gradle.log ]]; then
+            {
+              grep -E '(^e: |error:|FAILED|Exception|Could not|Failed to)' /tmp/zapdroid-release-gradle.log || true
+              sed -n '/^FAILURE:/,$p' /tmp/zapdroid-release-gradle.log | head -20
+            } | head -30 | while IFS= read -r line; do
+              echo "::error::${line//%/%%}"
+            done
+          fi
       - name: Verify signatures and upload release assets
         env:
           GH_TOKEN: ${{ github.token }}
