@@ -3,6 +3,9 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+val releaseKeystorePath = System.getenv("MUALIY_KEYSTORE_PATH")
+val releaseSigningEnabled = !releaseKeystorePath.isNullOrBlank()
+
 android {
     namespace = "com.zapdroid.app"
     compileSdk = 37
@@ -21,6 +24,9 @@ android {
 
     buildTypes {
         release {
+            if (releaseSigningEnabled) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -40,6 +46,19 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
         isCoreLibraryDesugaringEnabled = true
+    }
+
+    signingConfigs {
+        if (releaseSigningEnabled) {
+            create("release") {
+                storeFile = file(releaseKeystorePath!!)
+                storePassword = System.getenv("MUALIY_STOREPASSWORD")
+                    ?: error("MUALIY_STOREPASSWORD secret is required for release signing")
+                keyAlias = System.getenv("MUALIY_KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: "mualiy"
+                keyPassword = System.getenv("MUALIY_KEYPASSWORD")
+                    ?: error("MUALIY_KEYPASSWORD secret is required for release signing")
+            }
+        }
     }
 
     buildFeatures {
