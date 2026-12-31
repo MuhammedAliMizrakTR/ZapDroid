@@ -208,8 +208,16 @@ private fun androidx.compose.foundation.lazy.LazyListScope.enginesSection(
             onSelect = { viewModel.updateSettings { it.copy(strategyId = strategy.id) } }
         )
     }
-    item { SettingsSwitch("Otomatik en iyi profil", settings.autoStrategy) { viewModel.updateSettings { it.copy(autoStrategy = it) } } }
-    item { SettingsSwitch("Bağlantıda otomatik blockcheck", settings.autoBlockcheck) { viewModel.updateSettings { it.copy(autoBlockcheck = it) } } }
+    item {
+        SettingsSwitch("Otomatik en iyi profil", settings.autoStrategy) { checked ->
+            viewModel.updateSettings { current -> current.copy(autoStrategy = checked) }
+        }
+    }
+    item {
+        SettingsSwitch("Bağlantıda otomatik blockcheck", settings.autoBlockcheck) { checked ->
+            viewModel.updateSettings { current -> current.copy(autoBlockcheck = checked) }
+        }
+    }
     if (scores.isNotEmpty()) {
         item { SectionTitle("Ölçüm sıralaması") }
         items(scores, key = { it.strategyId }) { score ->
@@ -308,16 +316,38 @@ private fun androidx.compose.foundation.lazy.LazyListScope.checksSection(vpn: Vp
 
 private fun androidx.compose.foundation.lazy.LazyListScope.advancedSection(settings: ZapSettings, viewModel: ZapViewModel) {
     item { SectionTitle("İstemci TLS tricks") }
-    item { SettingsSwitch("TLS desync ve kayıt parçalama", settings.tlsTricks) { viewModel.updateSettings { it.copy(tlsTricks = it) } } }
-    item { SettingsSwitch("ECH desteği", settings.echEnabled) { viewModel.updateSettings { it.copy(echEnabled = it) } } }
-    item { SettingsSwitch("GREASE ECH", settings.echGrease) { viewModel.updateSettings { it.copy(echGrease = it) } } }
-    item { SettingsSwitch("JA3/JA4 çeşitlendirme", settings.ja3Randomize) { viewModel.updateSettings { it.copy(ja3Randomize = it) } } }
-    item { SettingsSwitch("QUIC desync", settings.quicDesync) { viewModel.updateSettings { it.copy(quicDesync = it) } } }
+    item {
+        SettingsSwitch("TLS desync ve kayıt parçalama", settings.tlsTricks) { checked ->
+            viewModel.updateSettings { current -> current.copy(tlsTricks = checked) }
+        }
+    }
+    item {
+        SettingsSwitch("ECH desteği", settings.echEnabled) { checked ->
+            viewModel.updateSettings { current -> current.copy(echEnabled = checked) }
+        }
+    }
+    item {
+        SettingsSwitch("GREASE ECH", settings.echGrease) { checked ->
+            viewModel.updateSettings { current -> current.copy(echGrease = checked) }
+        }
+    }
+    item {
+        SettingsSwitch("JA3/JA4 çeşitlendirme", settings.ja3Randomize) { checked ->
+            viewModel.updateSettings { current -> current.copy(ja3Randomize = checked) }
+        }
+    }
+    item {
+        SettingsSwitch("QUIC desync", settings.quicDesync) { checked ->
+            viewModel.updateSettings { current -> current.copy(quicDesync = checked) }
+        }
+    }
     item {
         Text("ClientHello padding: ${settings.tlsPadding} bayt", style = MaterialTheme.typography.titleMedium)
         androidx.compose.material3.Slider(
             value = settings.tlsPadding.toFloat(),
-            onValueChange = { viewModel.updateSettings { it.copy(tlsPadding = it.toInt()) } },
+            onValueChange = { value ->
+                viewModel.updateSettings { current -> current.copy(tlsPadding = value.toInt()) }
+            },
             valueRange = 0f..256f,
             steps = 7
         )
@@ -349,7 +379,9 @@ private fun androidx.compose.foundation.lazy.LazyListScope.advancedSection(setti
         item {
             OutlinedTextField(
                 value = settings.dnsCustomServers,
-                onValueChange = { viewModel.updateSettings { it.copy(dnsCustomServers = it) } },
+                onValueChange = { value ->
+                    viewModel.updateSettings { current -> current.copy(dnsCustomServers = value) }
+                },
                 label = { Text("Resolver adları (virgülle ayır)") },
                 modifier = Modifier.fillMaxWidth()
             )
@@ -371,7 +403,11 @@ private fun androidx.compose.foundation.lazy.LazyListScope.advancedSection(setti
     item {
         OutlinedTextField(
             value = settings.psiphonSocksPort.toString(),
-            onValueChange = { viewModel.updateSettings { it.copy(psiphonSocksPort = it.toIntOrNull()?.coerceIn(1, 65535) ?: 1080) } },
+            onValueChange = { value ->
+                viewModel.updateSettings { current ->
+                    current.copy(psiphonSocksPort = value.toIntOrNull()?.coerceIn(1, 65535) ?: 1080)
+                }
+            },
             label = { Text("Yerel SOCKS portu") },
             singleLine = true
         )
@@ -403,15 +439,27 @@ private fun androidx.compose.foundation.lazy.LazyListScope.advancedSection(setti
     item {
         OutlinedTextField(
             value = settings.orbotSocksPort.toString(),
-            onValueChange = { viewModel.updateSettings { it.copy(orbotSocksPort = it.toIntOrNull()?.coerceIn(1, 65535) ?: 9050) } },
+            onValueChange = { value ->
+                viewModel.updateSettings { current ->
+                    current.copy(orbotSocksPort = value.toIntOrNull()?.coerceIn(1, 65535) ?: 9050)
+                }
+            },
             label = { Text("Orbot SOCKS portu") },
             singleLine = true
         )
     }
     item { HorizontalDivider() }
     item { SectionTitle("Genel") }
-    item { SettingsSwitch("Kill switch · yedek yoksa bağlantıyı kes", settings.killSwitch) { viewModel.updateSettings { it.copy(killSwitch = it) } } }
-    item { SettingsSwitch("Açılışta başlat", settings.autoStartOnBoot) { viewModel.updateSettings { it.copy(autoStartOnBoot = it) } } }
+    item {
+        SettingsSwitch("Kill switch · yedek yoksa bağlantıyı kes", settings.killSwitch) { checked ->
+            viewModel.updateSettings { current -> current.copy(killSwitch = checked) }
+        }
+    }
+    item {
+        SettingsSwitch("Açılışta başlat", settings.autoStartOnBoot) { checked ->
+            viewModel.updateSettings { current -> current.copy(autoStartOnBoot = checked) }
+        }
+    }
 }
 
 @Composable
