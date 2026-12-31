@@ -41,7 +41,19 @@ jobs:
       - name: Fetch pinned dnscrypt-proxy native components
         run: bash scripts/fetch-dnscrypt.sh
       - name: Unit tests and debug APK
-        run: gradle --no-daemon testDebugUnitTest assembleDebug
+        run: |
+          set +e
+          gradle --no-daemon --console=plain testDebugUnitTest assembleDebug 2>&1 | tee /tmp/zapdroid-gradle.log
+          status=${PIPESTATUS[0]}
+          echo "Gradle exit code: $status"
+          exit "$status"
+      - name: Upload Gradle log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zapdroid-gradle-log
+          path: /tmp/zapdroid-gradle.log
+          if-no-files-found: warn
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
