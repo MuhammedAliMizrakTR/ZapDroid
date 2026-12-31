@@ -118,13 +118,13 @@ object TlsInspector {
         if (payload.isEmpty() || payload[0].toInt() !in 0x40..0x5A) return null
         val headSize = payload.size.coerceAtMost(4096)
         val head = String(payload, 0, headSize, Charsets.ISO_8859_1)
-        val idx = head.indexOf("Host:", ignoreCase = true)
-        if (idx < 0) return null
-        val lineEnd = head.indexOf('\n', idx).let { if (it < 0) headSize else it }
-        val colon = head.indexOf(':', idx + 5)
-        if (colon < 0 || colon > lineEnd) return null
-        val host = head.substring(colon + 1, lineEnd).trim().substringBefore(':').lowercase()
-        return if (host.contains('.')) HttpHostInfo(host, colon + 1) else null
+        val header = Regex("(?im)^host[\\t ]*:[\\t ]*([^\\r\\n]+)").find(head) ?: return null
+        val hostGroup = header.groups[1] ?: return null
+        val rawHost = hostGroup.value
+        val host = rawHost.trim().substringBefore(':').lowercase()
+        if (!host.contains('.')) return null
+        val leadingWhitespace = rawHost.indexOfFirst { !it.isWhitespace() }.coerceAtLeast(0)
+        return HttpHostInfo(host, hostGroup.range.first + leadingWhitespace)
     }
 
     /** QUIC Initial (long header, type 0x00 / 0x01) tespiti. */

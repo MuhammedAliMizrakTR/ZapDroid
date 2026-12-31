@@ -28,7 +28,7 @@ class TlsInspectorTest {
 
     private fun clientHello(host: String, ech: Boolean): ByteArray {
         val hostBytes = host.toByteArray()
-        val sni = ByteBuffer.allocate(9 + hostBytes.size).apply {
+        val sni = ByteBuffer.allocate(5 + hostBytes.size).apply {
             putShort((3 + hostBytes.size).toShort())
             put(0)
             putShort(hostBytes.size.toShort())
@@ -59,7 +59,6 @@ class TlsInspectorTest {
             putShort(0x0301)
             putShort((4 + body.size).toShort())
             put(1)
-            putShort(0)
             put((body.size ushr 16).toByte())
             put((body.size ushr 8).toByte())
             put(body.size.toByte())
