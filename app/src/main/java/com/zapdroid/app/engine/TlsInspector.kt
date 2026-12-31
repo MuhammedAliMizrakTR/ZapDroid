@@ -26,8 +26,9 @@ object TlsInspector {
     fun detectTlsClientHello(payload: ByteArray): TlsClientHelloInfo? {
         if (payload.size < 5) return null
         if (payload[0].toInt() != 0x16) return null // TLS Handshake record
-        val recordMinor = payload[1].toInt() and 0xFF
-        if (recordMinor !in 0x00..0x04) return null
+        val recordMajor = payload[1].toInt() and 0xFF
+        val recordMinor = payload[2].toInt() and 0xFF
+        if (recordMajor != 0x03 || recordMinor !in 0x00..0x04) return null
         val recordLength = IpPacket.u16(payload, 3)
         if (recordLength > payload.size - 5 || recordLength < 4) return null
         if (payload[5].toInt() != 0x01) return null // ClientHello

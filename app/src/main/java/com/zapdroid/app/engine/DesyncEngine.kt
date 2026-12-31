@@ -151,7 +151,7 @@ class DesyncEngine(
             putShort(2)
             putShort(0)
         }.array()
-        val body = ByteBuffer.allocate(2 + 32 + 1 + 2 + 2 + 1 + extList.size).apply {
+        val body = ByteBuffer.allocate(2 + 32 + 1 + 2 + 2 + 1 + 1 + extList.size).apply {
             putShort(0x0303)
             put(ByteArray(32))
             put(0)
@@ -166,7 +166,6 @@ class DesyncEngine(
             putShort(0x0301)
             putShort((4 + body.size).toShort())
             put(1)
-            putShort(0)
             put((body.size ushr 16).toByte())
             put((body.size ushr 8).toByte())
             put(body.size.toByte())

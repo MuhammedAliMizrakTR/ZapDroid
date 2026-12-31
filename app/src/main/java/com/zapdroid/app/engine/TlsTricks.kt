@@ -141,7 +141,9 @@ object TlsTricks {
     /** TLS akışını sabit boyutlu kayıtlara böler (tlsrec / record fragmentation). */
     fun fragmentTlsRecords(payload: ByteArray, chunkSize: Int): List<ByteArray> {
         if (chunkSize <= 0 || chunkSize >= payload.size) return listOf(payload)
-        return payload.asList().chunked(chunkSize).map { it.toByteArray() }
+        return (0 until payload.size step chunkSize).map { start ->
+            payload.copyOfRange(start, minOf(start + chunkSize, payload.size))
+        }
     }
 
     /** RFC 8701 GREASE ECH uzantısı (0x0033 / draft-ietf-tls-esni). */

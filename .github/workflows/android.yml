@@ -20,14 +20,17 @@ jobs:
           java-version: '17'
       - name: Install Android command-line tools and SDK 37
         run: |
-          if ! command -v sdkmanager >/dev/null 2>&1; then
-            mkdir -p "$ANDROID_HOME/cmdline-tools"
-            curl -fL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/android-cli.zip
-            unzip -q /tmp/android-cli.zip -d "$ANDROID_HOME/cmdline-tools"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          if [[ ! -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]]; then
+            rm -rf /tmp/zapdroid-android-cli
+            mkdir -p /tmp/zapdroid-android-cli "$ANDROID_HOME/cmdline-tools"
+            curl -fL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/zapdroid-android-cli/tools.zip
+            unzip -q /tmp/zapdroid-android-cli/tools.zip -d /tmp/zapdroid-android-cli
             rm -rf "$ANDROID_HOME/cmdline-tools/latest"
-            mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+            mv /tmp/zapdroid-android-cli/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
           fi
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          sdkmanager --version
           yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
           sdkmanager --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-37" "build-tools;36.0.0"
       - name: Install Gradle 9.3.1
