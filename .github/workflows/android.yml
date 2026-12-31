@@ -65,7 +65,10 @@ jobs:
         if: failure()
         run: |
           echo "::error::Gradle log size: $(wc -c < /tmp/zapdroid-gradle.log) bytes"
-          head -10 /tmp/zapdroid-gradle.log | while IFS= read -r line; do
+          {
+            grep -E '(^e: |error:)' /tmp/zapdroid-gradle.log || true
+            sed -n '/^FAILURE:/,$p' /tmp/zapdroid-gradle.log | head -9
+          } | head -10 | while IFS= read -r line; do
             echo "::error::${line//%/%%}"
           done
       - name: Upload debug APK
