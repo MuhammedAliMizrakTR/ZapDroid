@@ -71,7 +71,7 @@ jobs:
         run: |
           if [[ -f /tmp/zapdroid-release-gradle.log ]]; then
             {
-              grep -E '(^e: |error:|FAILED|Exception|Could not|Failed to)' /tmp/zapdroid-release-gradle.log || true
+              grep -Ei '(^e: |error:|fatal|FAILED|Exception|Could not|Failed to)' /tmp/zapdroid-release-gradle.log || true
               sed -n '/^FAILURE:/,$p' /tmp/zapdroid-release-gradle.log | head -20
             } | head -30 | while IFS= read -r line; do
               echo "::error::${line//%/%%}"
