@@ -47,8 +47,10 @@ jobs:
             java -version
             gradle --version
           } 2>&1 | tee /tmp/zapdroid-gradle-preflight.log
+          preflight_status=${PIPESTATUS[0]}
           gradle --no-daemon --console=plain testDebugUnitTest assembleDebug 2>&1 | tee /tmp/zapdroid-gradle.log
           status=${PIPESTATUS[0]}
+          echo "::error::Preflight exit code: $preflight_status"
           echo "::error::Gradle exit code: $status"
           echo "Gradle exit code: $status"
           exit "$status"
@@ -63,10 +65,7 @@ jobs:
         if: failure()
         run: |
           echo "::error::Gradle log size: $(wc -c < /tmp/zapdroid-gradle.log) bytes"
-          sed -n 'l' /tmp/zapdroid-gradle-preflight.log | while IFS= read -r line; do
-            echo "::error::PREFLIGHT ${line//%/%%}"
-          done
-          sed -n 'l' /tmp/zapdroid-gradle.log | while IFS= read -r line; do
+          tail -10 /tmp/zapdroid-gradle.log | while IFS= read -r line; do
             echo "::error::${line//%/%%}"
           done
       - name: Upload debug APK
