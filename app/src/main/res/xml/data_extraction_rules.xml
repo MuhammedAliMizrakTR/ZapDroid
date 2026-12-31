@@ -2,9 +2,9 @@
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="sharedpref" path="zapdroid_preferences.preferences_pb" />
-        <exclude domain="files" path="binaries" />
+        <exclude domain="file" path="binaries" />
     </cloud-backup>
     <device-transfer>
-        <exclude domain="files" path="binaries" />
+        <exclude domain="file" path="binaries" />
     </device-transfer>
 </data-extraction-rules>
