@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ZapDroid</string>
+    <string name="release_codename">Ani-Girl</string>
+    <string name="notification_channel_vpn">ZapDroid VPN Bağlantısı</string>
+    <string name="notification_channel_check">Blockcheck ve Site Kontrolü</string>
+    <string name="notification_channel_vpn_description">Aktif VPN tünelinin durumu</string>
+    <string name="notification_channel_check_description">Otomatik ve manuel ağ kontrolleri</string>
+    <string name="notification_vpn_running">ZapDroid aktif — %1$s</string>
+    <string name="notification_vpn_text">Yerel tünel çalışıyor. Dokunarak arayüzü açın.</string>
+    <string name="vpn_stop">Durdur</string>
+    <string name="free_forever">%100 Ücretsiz · Reklamsız · Açık Kaynak</string>
+</resources>
