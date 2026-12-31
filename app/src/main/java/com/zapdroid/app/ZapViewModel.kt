@@ -72,14 +72,14 @@ class ZapViewModel(application: Application) : AndroidViewModel(application) {
         getApplication<Application>().startService(intent)
     }
 
-    fun openCompanion(mode: TransportMode) = companions.open(
+    fun openCompanion(mode: TransportMode) {
         when (mode) {
-            TransportMode.WARP -> companions.warp
-            TransportMode.PSIPHON -> companions.psiphon
-            TransportMode.ORBOT -> companions.orbot
+            TransportMode.WARP -> companions.open(companions.warp)
+            TransportMode.PSIPHON -> companions.open(companions.psiphon)
+            TransportMode.ORBOT -> companions.open(companions.orbot)
             else -> return
         }
-    )
+    }
 
     fun runBlockcheck() {
         if (vpn.value.scanRunning) return

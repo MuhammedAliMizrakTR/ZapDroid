@@ -2,6 +2,7 @@ package com.zapdroid.app.data
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -126,7 +127,7 @@ class SettingsRepository(private val context: Context) {
         )
     }
 
-    private fun write(p: Preferences, s: ZapSettings) {
+    private fun write(p: MutablePreferences, s: ZapSettings) {
         p[Keys.ENGINE] = s.engine.name
         p[Keys.STRATEGY] = s.strategyId
         p[Keys.AUTO_STRATEGY] = s.autoStrategy
